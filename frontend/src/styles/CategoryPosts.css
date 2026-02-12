@@ -1,0 +1,227 @@
+/* ===== Category Posts Styles ===== */
+.category-posts-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+    min-height: calc(100vh - 80px);
+    background: #f5f7fa;
+}
+
+.category-posts-header {
+    display: flex;
+    justified-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    color: #4f46e5;
+    margin-left: -0.25rem;
+}
+
+.back-button::before {
+    content: '← ';
+    font-weight: 700;
+}
+
+.category-header {
+    flex: 1;
+}
+
+.category-header h1 {
+    font-size: 2.25rem;
+    color: #333;
+    margin: 0 0 1rem 0;
+    font-weight: 700;
+}
+
+.category-header .category-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 1rem;
+    color: #666;
+}
+
+.category-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.category-meta-item strong {
+    color: #667eea;
+    font-weight: 600;
+}
+
+/* Posts Grid */
+.category-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.category-post-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+}
+
+.category-post-card:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    transform: translateY(-8px);
+    border-color: #667eea;
+}
+
+.post-header {
+    padding: 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #06b6d4 100%);
+    color: white;
+}
+
+.post-header h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.post-author-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    opacity: 0.9;
+}
+
+.post-body {
+    padding: 2rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.post-meta-info {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: #666;
+    flex-wrap: wrap;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.post-date,
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.post-excerpt {
+    color: #666;
+    line-height: 1.7;
+    font-size: 1rem;
+    flex-grow: 1;
+    text-align: justify;
+}
+
+.post-footer {
+    display: flex;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #ddd;
+}
+
+.post-footer .btn {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* Empty State */
+.empty-category {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #666;
+}
+
+.empty-category h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.empty-category a {
+    color: #667eea;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.empty-category a:hover {
+    text-decoration: underline;
+}
+
+/* Loading State */
+.loading-posts {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .category-posts-container {
+        padding: 1.5rem 1rem;
+    }
+
+    .category-header h1 {
+        font-size: 1.875rem;
+    }
+
+    .category-header .category-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .category-posts-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .post-excerpt {
+        text-align: left;
+    }
+
+    .post-footer {
+        flex-direction: column;
+    }
+
+    .post-footer .btn {
+        width: 100%;
+    }
+}
